@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imam Pras: Arsitektur Harmoni Jazz & Elektro ITB 83</title>
+    <meta property="og:title" content="Imam Pras: Arsitektur Harmoni">
+    <meta property="og:description" content="Analisis Komprehensif Kontribusi Imam Prasetyo (STEI ITB 83).">
+    <meta property="og:image" content="https://i.ibb.co/svWYvxr3/IPicon-low.png">
+    <meta property="og:type" content="website">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --cyan: #00F0FF;
+            --deep-black: #050505;
+            --charcoal: #121212;
+        }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--deep-black); 
+            color: #E2E8F0; 
+            overflow-x: hidden; 
+            padding-top: 70px; 
+        }
+        h1, h2, h3, .noir-font { font-family: 'Playfair Display', serif; }
+        .mono-font { font-family: 'Courier Prime', monospace; }
+        .film-grain { 
+            position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: 0.04; 
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); 
+        }
+        nav { 
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 10000; 
+            background: rgba(5, 5, 5, 0.98); backdrop-filter: blur(20px); 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+            box-shadow: 0 4px 30px rgba(0,0,0,0.8);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0.75rem 2rem;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
+        .nav-link { 
+            font-family: 'Courier Prime', monospace; 
+            font-size: 1.05rem; 
+            font-weight: 700;
+            color: #94A3B8; 
+            transition: 0.3s; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        .nav-link:hover { color: var(--cyan); text-shadow: 0 0 10px var(--cyan); }
+        .nav-link-special {
+            color: var(--cyan);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            padding: 0.3rem 1.2rem;
+            border-radius: 2px;
+        }
+        #start-overlay { 
+            position: fixed; inset: 0; background: #000; z-index: 20000; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            transition: 0.8s ease; 
+        }
+        #start-overlay.hidden { opacity: 0; pointer-events: none; }
+        .profile-stack { 
+            position: relative; width: 340px; height: 340px; 
+            display: flex; justify-content: center; align-items: center; 
+            margin-bottom: 2rem; 
+        }
+        .profile-img { 
+            position: relative; z-index: 10; width: 320px; height: 320px; 
+            object-fit: contain; filter: contrast(105%);
+        }
+        .enter-btn { 
+            margin-top: 1rem; padding: 1rem 3.5rem; 
+            border: 2px solid var(--cyan); color: var(--cyan); 
+            font-family: 'Courier Prime', monospace; letter-spacing: 5px; 
+            background: transparent; cursor: pointer; transition: 0.4s; 
+            text-transform: uppercase; font-weight: bold; 
+        }
+        .enter-btn:hover { background: var(--cyan); color: #000; box-shadow: 0 0 40px var(--cyan); }
+        .noir-card { 
+            background: rgba(18, 18, 18, 0.95); border: 1px solid rgba(255, 255, 255, 0.05); 
+            backdrop-filter: blur(15px); transition: 0.4s; position: relative; z-index: 20; cursor: pointer; 
+        }
+        .noir-card:hover { border-color: var(--cyan); transform: translateY(-10px); box-shadow: 0 15px 40px -10px rgba(0, 240, 255, 0.2); }
+        .modal-overlay { 
+            position: fixed; inset: 0; background: rgba(0,0,0,0.98); 
+            z-index: 30000; display: flex; justify-content: center; align-items: center; 
+            opacity: 0; pointer-events: none; transition: 0.3s; backdrop-filter: blur(15px); 
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-content { 
+            background: #080808; border: 1px solid var(--cyan); 
+            padding: 3rem; max-width: 850px; width: 92%; 
+            box-shadow: 0 0 60px rgba(0, 240, 255, 0.1); 
+            position: relative; max-height: 85vh; overflow-y: auto; 
+        }
+        #audio-widget { 
+            position: fixed; bottom: 30px; right: 30px; z-index: 15000; 
+            display: flex; align-items: center; gap: 15px; 
+            background: rgba(0, 0, 0, 0.95); padding: 12px 24px; 
+            border-radius: 50px; border: 1px solid var(--gold); 
+            opacity: 0; transform: translateY(20px); transition: 0.6s ease; 
+            cursor: pointer; 
+        }
+        #audio-widget.visible { opacity: 1; transform: translateY(0); }
+        .vinyl { 
+            width: 40px; height: 40px; 
+            background: radial-gradient(circle, #000 30%, #333 32%, #000 35%, #111 100%); 
+            border-radius: 50%; border: 2px solid var(--gold); 
+            animation: spin 5s linear infinite; animation-play-state: paused; 
+            position: relative; 
+        }
+        .vinyl.playing { animation-play-state: running; }
+        .vinyl::after { 
+            content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+            width: 10px; height: 10px; background: var(--cyan); border-radius: 50%; 
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .chart-container { position: relative; width: 100%; height: 400px; }
+        .formula-box { 
+            background: rgba(0, 240, 255, 0.05); border: 1px dashed rgba(0, 240, 255, 0.2); 
+            padding: 2.5rem; border-radius: 4px; text-align: center; 
+            font-family: 'Playfair Display', serif; font-size: 2.5rem; color: white; 
+            margin: 2rem 0; box-shadow: inset 0 0 30px rgba(0, 240, 255, 0.05); 
+        }
+        #cursor-spotlight { 
+            position: absolute; width: 600px; height: 600px; 
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.06) 0%, rgba(0,0,0,0) 75%); 
+            transform: translate(-50%, -50%); pointer-events: none; z-index: 0; 
+            mix-blend-mode: screen; transition: opacity 0.5s ease; 
+        }
+        section { scroll-margin-top: 120px; padding: 8rem 0; }
+    </style>
+</head>
+<body>
+    <div class="film-grain"></div>
+    <div id="start-overlay">
+        <div class="profile-stack">
+            <img src="https://i.ibb.co/svWYvxr3/IPicon-low.png" alt="Imam Pras" class="profile-img">
+        </div>
+        <h1 class="noir-font text-5xl md:text-7xl text-white mb-2 tracking-[0.2em] uppercase text-center">IMAM PRAS</h1>
+        <p class="mono-font text-cyan-500 text-lg tracking-[0.4em] uppercase font-bold mb-10 text-center uppercase">Arsitektur Harmoni: Ganesha 83</p>
+        <button id="btn-enter" class="enter-btn">Simply-Bio</button>
+        <p class="mt-12 text-[10px] text-gray-700 mono-font uppercase tracking-[0.5em]">Digital Archive // Project Digiband 2026</p>
+    </div>
+    <div id="info-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="absolute top-6 right-6 text-gray-500 hover:text-white transition text-2xl" onclick="closeModal()">✕</button>
+            <h3 id="modal-title" class="text-3xl text-cyan-400 font-bold mb-4 noir-font uppercase">DATA ANALISIS</h3>
+            <div class="h-[1px] w-16 bg-gold mb-8"></div>
+            <div id="modal-body" class="text-gray-300 text-lg leading-relaxed mono-font space-y-6"></div>
+        </div>
+    </div>
+    <div id="audio-widget" onclick="toggleAudio()">
+        <div id="vinyl-disc" class="vinyl"></div>
+        <div class="track-info">
+            <div class="text-[10px] text-gold font-bold uppercase tracking-widest" id="audio-status">Playing: Solace (Imam Pras)</div>
+            <div class="flex gap-1 mt-1 h-3 items-end" id="eq-bars">
+                <div class="w-1 bg-cyan-400 animate-pulse" style="height: 40%"></div>
+                <div class="w-1 bg-cyan-400 animate-pulse" style="height: 100%; animation-delay: 0.2s"></div>
+                <div class="w-1 bg-cyan-400 animate-pulse" style="height: 60%; animation-delay: 0.4s"></div>
+            </div>
+        </div>
+        <audio id="bgm" loop src="https://audio.jukehost.co.uk/MAJ9RunQjxyB3eQJfXoSReB6PHgXVPdE"></audio>
+    </div>
+    <nav>
+        <div class="nav-container">
+            <a href="#hero" class="nav-link">Profil</a>
+            <a href="#paradigma" class="nav-link">Analisis</a>
+            <a href="#ekosistem" class="nav-link">Ekosistem</a>
+            <a href="#pedagogi" class="nav-link">Pedagogi</a>
+            <a href="#karya" class="nav-link">Karya</a>
+            <a href="#digiband" class="nav-link nav-link-special">DIGIBAND2026</a>
+        </div>
+    </nav>
+    <header id="hero" class="min-h-screen flex items-center relative overflow-hidden px-10">
+        <div id="cursor-spotlight"></div>
+        <div class="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-end z-10 pb-20">
+            <div class="lg:col-span-8">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="h-px w-12 bg-cyan-500"></div>
+                    <span class="mono-font text-cyan-500 text-sm tracking-widest uppercase italic">STEI ITB Alumni 1983</span>
+                </div>
+                <h1 class="text-7xl md:text-[11rem] font-black text-white leading-none mb-10 uppercase noir-font italic">
+                    IMAM<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-yellow-200">Prasetyo</span>
+                </h1>
+                <p class="text-2xl text-gray-400 max-w-3xl leading-relaxed font-light">
+                    Arsitek harmoni yang memadukan presisi kognitif Teknik Elektro dengan improvisasi Jazz yang substansial. 
+                    <span class="text-white font-semibold">"Musik adalah matematika yang berbunyi."</span>
+                </p>
+            </div>
+            <div class="lg:col-span-4">
+                <div class="noir-card p-10 border-l-4 border-amber-500">
+                    <div class="text-amber-500 text-sm mono-font mb-8 tracking-widest uppercase font-bold">Research Matrix</div>
+                    <div class="space-y-10">
+                        <div class="cursor-pointer group" onclick="showModalContent('paradigma')">
+                            <div class="text-6xl text-white font-black group-hover:text-cyan-400 transition">83</div>
+                            <div class="text-xs text-gray-500 uppercase tracking-widest mt-2">Ganesha Inception</div>
+                        </div>
+                        <div class="h-px bg-white/10 w-full"></div>
+                        <div class="cursor-pointer group" onclick="showModalContent('pedagogi')">
+                            <div class="text-6xl text-cyan-400 font-black group-hover:text-cyan-200 transition">VMS</div>
+                            <div class="text-xs text-gray-500 uppercase tracking-widest mt-2">Center of Pedagogi</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section id="paradigma" class="py-24 bg-charcoal relative">
+        <div class="max-w-[1400px] mx-auto px-10 grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+            <div class="noir-card p-12 order-2 lg:order-1">
+                <div class="chart-container"><canvas id="radarChart"></canvas></div>
+            </div>
+            <div class="order-1 lg:order-2">
+                <h2 class="noir-font text-6xl text-white mb-10">Arsitektur <br><span class="text-cyan-400 italic">Tekno-Musikal</span></h2>
+                <p class="text-2xl text-gray-400 mb-10 leading-relaxed font-light">
+                    Membedah harmoni sebagai sistem yang bekerja berdasarkan rangkaian frekuensi. Improvisasi Imam Pras adalah fungsi matematis dari kerangka harmoni.
+                </p>
+                <div class="formula-box">I(t) = f(H, S(t)) + ε</div>
+                <p class="text-sm text-gray-500 mono-font uppercase text-center tracking-[0.5em] font-bold">Logic + Spontaneity + Artistic Soul</p>
+            </div>
+        </div>
+    </section>
+    <section id="ekosistem" class="py-24 bg-black border-y border-white/5">
+        <div class="max-w-[1400px] mx-auto px-10">
+            <div class="flex flex-col lg:flex-row justify-between items-end mb-24 gap-12">
+                <h2 class="noir-font text-7xl text-white uppercase italic tracking-tighter">Ekosistem <br>Kreatif Bandung</h2>
+                <p class="text-gray-500 max-w-xl text-right lg:text-left text-xl leading-relaxed font-light">Sinergi antara institusi ITB Jazz dan platform publik Klab Jazz sebagai laboratorium budaya.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="noir-card p-10 group" onclick="showModalContent('itbjazz')">
+                    <h4 class="text-cyan-400 mono-font text-xs mb-6 uppercase tracking-widest font-bold">ITB Jazz</h4>
+                    <p class="text-lg text-gray-400 italic font-light group-hover:text-white transition">Laboratorium kognitif alumni & mahasiswa.</p>
+                </div>
+                <div class="noir-card p-10 group" onclick="showModalContent('klabjazz')">
+                    <h4 class="text-cyan-400 mono-font text-xs mb-6 uppercase tracking-widest font-bold">Klab Jazz</h4>
+                    <p class="text-lg text-gray-400 italic font-light group-hover:text-white transition">Katalisator jazz publik yang fleksibel.</p>
+                </div>
+                <div class="noir-card p-10 group" onclick="showModalContent('aula')">
+                    <h4 class="text-cyan-400 mono-font text-xs mb-6 uppercase tracking-widest font-bold">Aula Barat</h4>
+                    <p class="text-lg text-gray-400 italic font-light group-hover:text-white transition">Simbol kembalinya maestro ke ruang sakral ITB.</p>
+                </div>
+                <div class="noir-card p-10 group" onclick="showModalContent('nagari')">
+                    <h4 class="text-gold mono-font text-xs mb-6 uppercase tracking-widest font-bold">Jazz Nagari</h4>
+                    <p class="text-lg text-gray-400 italic font-light group-hover:text-white transition">Penggabungan elemen musik etnik dengan struktur jazz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="pedagogi" class="py-24 bg-charcoal">
+        <div class="max-w-[1400px] mx-auto px-10 grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+            <div class="order-1 lg:order-1">
+                <h2 class="noir-font text-6xl text-white mb-10">Dinamika <br><span class="text-amber-500 italic">Pedagogis</span></h2>
+                <p class="text-2xl text-gray-400 mb-10 leading-relaxed font-light">
+                    Venche Music School menjadi pusat transmisi pengetahuan. Imam Pras mentransfer filosofi di balik nada dalam langkah logis sistematis.
+                </p>
+                <div class="noir-card p-10 border-l-4 border-cyan-500" id="karya">
+                    <h4 class="text-white text-xl font-bold mb-4 uppercase">Mentorship Outcome</h4>
+                    <p class="text-gray-400 text-lg font-light">Membentuk talenta baru seperti <span class="text-cyan-400 font-bold">Nadine</span> dengan standar teknis terukur.</p>
+                </div>
+            </div>
+            <div class="noir-card p-12 order-2 lg:order-2">
+                <div class="chart-container"><canvas id="impactBarChart"></canvas></div>
+            </div>
+        </div>
+    </section>
+    <section id="digiband" class="py-48 bg-gradient-to-b from-black to-slate-900 text-center relative overflow-hidden border-t border-cyan-900/30">
+        <div class="absolute inset-0 z-0 opacity-10" style="background-image: linear-gradient(rgba(0, 240, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.1) 1px, transparent 1px); background-size: 80px 80px; transform: perspective(500px) rotateX(65deg);"></div>
+        <div class="max-w-5xl mx-auto px-10 z-10 relative">
+            <h2 class="noir-font text-8xl md:text-[14rem] text-white opacity-5 mb-[-2rem] md:mb-[-5rem] tracking-tighter">2026</h2>
+            <p class="text-3xl text-cyan-400 italic mb-4 tracking-widest uppercase font-bold">"Harmoni Intelektual, Kebebasan Melodik."</p>
+            <p class="text-base text-gray-400 mono-font tracking-[0.2em] mb-16 font-light uppercase italic">Arsitektur Harmoni // Imam Prasetyo Analysis // STEI ITB 83 // Bandung Jazz Scene</p>
+            <div class="h-[1px] w-32 bg-gold mx-auto mb-16"></div>
+        </div>
+    </section>
+    <footer class="bg-black py-16 border-t border-white/5">
+        <div class="max-w-[1400px] mx-auto px-10 text-center">
+            <p class="text-lg text-gray-500 mono-font tracking-[0.4em] uppercase font-bold">by Hendy Hertiasa 2026 (Digiband Project)</p>
+        </div>
+    </footer>
+    <script>
+        const bgm = document.getElementById('bgm');
+        const vinyl = document.getElementById('vinyl-disc');
+        const eqBars = document.getElementById('eq-bars');
+        const overlay = document.getElementById('start-overlay');
+        const audioWidget = document.getElementById('audio-widget');
+        const audioStatus = document.getElementById('audio-status');
+        document.getElementById('btn-enter').addEventListener('click', () => {
+            overlay.classList.add('hidden');
+            playAudio();
+            setTimeout(() => audioWidget.classList.add('visible'), 500);
+        });
+        function toggleAudio() { if (bgm.paused) playAudio(); else stopAudio(); }
+        function playAudio() { bgm.play().catch(e => {}); vinyl.classList.add('playing'); eqBars.style.opacity = '1'; audioStatus.innerText = "Playing: Solace (Imam Pras)"; }
+        function stopAudio() { bgm.pause(); vinyl.classList.remove('playing'); eqBars.style.opacity = '0'; audioStatus.innerText = "Paused: Solace (Imam Pras)"; }
+        const archiveData = {
+            paradigma: { title: "Paradigma Tekno-Musikal", body: "Kurikulum STEI ITB 83 memberikan kerangka kognitif unik. Analisis sinyal elektro sejajar dengan kejelasan artikulasi nada Imam Pras dalam jazz." },
+            pedagogi: { title: "Pedagogi Senior", body: "Di VMS Bandung, Imam Pras mentransfer filosofi kognitif di balik nada kepada generasi muda dengan metode logis sistematis." },
+            itbjazz: { title: "ITB JAZZ: Laboratorium Kognitif", body: "Platform bereksplorasi dalam koridor akademis. Menjaga tradisi jazz di lingkungan teknis." },
+            klabjazz: { title: "Klab Jazz Bandung", body: "Inisiatif publik fleksibel yang membawa jazz ke ruang publik Bandung melampaui batas institusi." },
+            aula: { title: "Jazz Aula Barat", body: "Pemanfaatan akustik alami Aula Barat ITB bagi kemurnian piano akustik." },
+            nagari: { title: "Jazz Nagari", body: "Eksperimen penggabungan elemen musik etnik Indonesia dengan struktur jazz modern." }
+        };
+        function showModalContent(key) {
+            const data = archiveData[key];
+            if(!data) return;
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-body').innerHTML = `<p class='leading-relaxed'>${data.body}</p>`;
+            document.getElementById('info-modal').classList.add('active');
+        }
+        function closeModal() { document.getElementById('info-modal').classList.remove('active'); }
+        Chart.defaults.font.family = "'Courier Prime', monospace";
+        Chart.defaults.color = '#64748B';
+        const tooltipLogic = { callbacks: { title: (items) => items[0].chart.data.labels[items[0].dataIndex] } };
+        new Chart(document.getElementById('radarChart').getContext('2d'), {
+            type: 'radar',
+            data: {
+                labels: [['Analisis', 'Sinyal'], ['Teori', 'Sistem'], ['Struktur', 'Logika'], 'Resonansi', 'Dinamika', 'Improvisasi'],
+                datasets: [{ label: 'Relevansi', data: [96, 92, 95, 88, 92, 98], backgroundColor: 'rgba(0, 240, 255, 0.1)', borderColor: '#00F0FF', pointBackgroundColor: '#D4AF37' }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false }, tooltip: tooltipLogic },
+                scales: { r: { angleLines: { color: 'rgba(255,255,255,0.05)' }, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { display: false }, pointLabels: { color: '#94A3B8', font: { size: 10, weight: 'bold' } } } }
+            }
+        });
+        new Chart(document.getElementById('impactBarChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: [['Pedagogi', 'VMS'], ['Mentor', 'ITB Jazz'], ['Platform', 'Klab Jazz'], ['Panggung', 'Global'], ['Digital', 'Audio']],
+                datasets: [{ label: 'Impact Score', data: [94, 88, 92, 96, 85], backgroundColor: ['#D4AF37', '#06B6D4', '#06B6D4', '#00F0FF', '#334155'], borderRadius: 4 }]
+            },
+            options: {
+                indexAxis: 'y',
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false }, tooltip: tooltipLogic },
+                scales: { x: { beginAtZero: true, max: 100, grid: { color: 'rgba(255,255,255,0.03)' } }, y: { grid: { display: false }, ticks: { color: '#E2E8F0', font: { size: 12 } } } }
+            }
+        });
+        const hero = document.getElementById('hero');
+        const spot = document.getElementById('cursor-spotlight');
+        hero.addEventListener('mousemove', (e) => {
+            const rect = hero.getBoundingClientRect();
+            spot.style.left = (e.clientX - rect.left) + 'px';
+            spot.style.top = (e.clientY - rect.top) + 'px';
+            spot.style.opacity = 1;
+        });
+        hero.addEventListener('mouseleave', () => spot.style.opacity = 0);
+        window.onclick = (e) => { if(e.target == document.getElementById('info-modal')) closeModal(); };
+    </script>
+</body>
+</html>
